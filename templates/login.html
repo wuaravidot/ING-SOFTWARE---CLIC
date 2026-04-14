@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi Gratis - Iniciar Sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="portal-container">
+        <h1>WiFi Gratuito</h1>
+        <p>Para obtener acceso a internet de alta velocidad, haz clic en el anuncio de abajo:</p>
+
+        <div class="ad-card">
+            <a href="/registrar_clic" target="_blank">
+                <img src="{{ anuncio.imagen }}" alt="Publicidad" class="ad-image">
+                <div style="padding: 10px;">
+                    <small>Patrocinado por:</small>
+                    <strong style="display: block;">{{ anuncio.marca }}</strong>
+                </div>
+            </a>
+        </div>
+
+        <a href="/acceso_concedido" class="btn-connect">VERIFICAR Y CONECTAR</a>
+
+        <p class="footer-text">
+            Al conectar, aceptas nuestros términos y condiciones. 
+            <br>Tus ingresos por navegación ayudan a mantener este servicio gratuito.
+        </p>
+    </div>
+<script>
+    // Seleccionamos el anuncio y el botón de conectar
+    const adCard = document.querySelector('.ad-card a');
+    const connectBtn = document.querySelector('.btn-connect');
+
+    // Deshabilitamos el botón al inicio
+    connectBtn.style.opacity = "0.5";
+    connectBtn.style.pointerEvents = "none";
+    connectBtn.innerText = "HAZ CLIC EN EL ANUNCIO PRIMERO";
+
+    // Cuando el usuario haga clic en el anuncio...
+    adCard.addEventListener('click', () => {
+        // Habilitamos el botón de conexión
+        connectBtn.style.opacity = "1";
+        connectBtn.style.pointerEvents = "auto";
+        connectBtn.innerText = "VERIFICAR Y CONECTAR";
+        connectBtn.style.backgroundColor = "#28a745"; // Cambia a verde
+    });
+</script>
+</body>
+</html>

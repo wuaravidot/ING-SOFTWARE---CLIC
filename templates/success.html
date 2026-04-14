@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conexión Exitosa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .success-icon {
+            font-size: 50px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        .stats {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <div class="success-icon">✔</div>
+        <h1>¡Ya estás conectado!</h1>
+        <p>Tu acceso a internet ha sido liberado correctamente.</p>
+
+        <div class="stats">
+            <small>Estado de la Red:</small>
+            <strong style="display: block; color: #28a745;">ACTIVA</strong>
+            <hr>
+            <small>Ingresos generados por tu sesión:</small>
+            <strong style="display: block;">${{ "%.2f"|format(total) }} USD</strong>
+        </div>
+
+        <p>Ya puedes cerrar esta ventana y navegar libremente.</p>
+        
+        <a href="https://www.google.com" class="btn-connect" style="background-color: #28a745;">IR A BUSCAR</a>
+    </div>
+
+</body>
+</html>
